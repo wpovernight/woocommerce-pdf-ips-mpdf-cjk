@@ -1,0 +1,13 @@
+# Changelog
+
+### v1.0.2
+
+- Fix: Support prefixed mPDF renderer for CJK fonts
+
+### v1.0.1
+
+- Fix: Ensure proper CJK font rendering in mPDF
+
+### v1.0.0
+
+- Initial release

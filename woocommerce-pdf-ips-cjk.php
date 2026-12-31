@@ -2,9 +2,11 @@
 /**
  * Plugin Name:      PDF Invoices & Packing Slips for WooCommerce - mPDF CJK
  * Requires Plugins: woocommerce-pdf-ips-mpdf
+ * Requires PHP:     8.1
  * Plugin URI:       https://github.com/wpovernight/woocommerce-pdf-ips-mpdf-cjk
  * Description:      Chinese, Japanese, and Korean font pack for the mPDF extension.
  * Version:          1.0.2
+ * Update URI:       https://github.com/wpovernight/woocommerce-pdf-ips-mpdf-cjk
  * Author:           WP Overnight
  * Author URI:       https://wpovernight.com
  * License:          GPLv3
@@ -13,6 +15,21 @@
 
 if ( ! defined( 'ABSPATH' ) ) {
 	die;
+}
+
+// GitHub Updater requires PHP 8.1 or higher.
+if ( version_compare( PHP_VERSION, '8.1', '>=' ) ) {
+	$wpo_ips_mpdf_cjk_updater_file = __DIR__ . '/github-updater/GitHubUpdater.php';
+
+	if ( ! class_exists( '\\WPO\\GitHubUpdater\\GitHubUpdater' ) && file_exists( $wpo_ips_mpdf_cjk_updater_file ) ) {
+		require_once $wpo_ips_mpdf_cjk_updater_file;
+	}
+
+	if ( class_exists( '\\WPO\\GitHubUpdater\\GitHubUpdater' ) ) {
+		$wpo_ips_mpdf_cjk_updater = new \WPO\GitHubUpdater\GitHubUpdater( plugin_basename( __FILE__ ) );
+		$wpo_ips_mpdf_cjk_updater->setChangelog( 'CHANGELOG.md' );
+		$wpo_ips_mpdf_cjk_updater->add();
+	}
 }
 
 function wpo_ips_mpdf_cjk_load_fonts_dir( $mpdf ) {
