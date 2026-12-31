@@ -5,7 +5,7 @@
  * Requires PHP:     8.1
  * Plugin URI:       https://github.com/wpovernight/woocommerce-pdf-ips-mpdf-cjk
  * Description:      Chinese, Japanese, and Korean font pack for the mPDF extension.
- * Version:          1.0.2
+ * Version:          1.1.0
  * Update URI:       https://github.com/wpovernight/woocommerce-pdf-ips-mpdf-cjk
  * Author:           WP Overnight
  * Author URI:       https://wpovernight.com
