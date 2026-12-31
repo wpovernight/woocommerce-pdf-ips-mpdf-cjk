@@ -1,5 +1,9 @@
 # Changelog
 
+### v1.1.1
+
+- Fix: Show the Japanese postal mark and other CJK symbols
+
 ### v1.1.0
 
 - New: Get plugin updates directly in WordPress
