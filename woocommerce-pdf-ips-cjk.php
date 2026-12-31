@@ -49,6 +49,10 @@ function wpo_ips_mpdf_cjk_load_fonts_dir( $mpdf ) {
 	// This helps apply the correct font to CJK characters while ignoring regular Latin text.
 	$mpdf->baseScript = 1;
 
+	// Takes characters that the current font doesn't have, such as 〒, from another font,
+	// also when there is no CJK text next to them.
+	$mpdf->useSubstitutions = true;
+
 	return $mpdf;
 }
 
